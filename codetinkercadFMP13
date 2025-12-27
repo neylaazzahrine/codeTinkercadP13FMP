@@ -1,0 +1,35 @@
+#define TRIGGER 3
+#define ECHO 2
+#define LED 4
+
+long durasi;
+int jarak;
+
+void setup () {
+  Serial.begin (9600);
+  
+  pinMode (ECHO, INPUT);
+  pinMode (TRIGGER, OUTPUT);
+  pinMode (LED, OUTPUT);
+}
+
+void loop () {
+  digitalWrite (TRIGGER, LOW);
+  delayMicroseconds (2);
+  digitalWrite (TRIGGER, HIGH);
+  delayMicroseconds (10);
+  digitalWrite (TRIGGER, LOW);
+  delayMicroseconds (2);
+  
+  durasi = pulseIn (ECHO, HIGH);
+  jarak = durasi/58.8;
+  
+  if (jarak < 100) {
+    digitalWrite (LED, LOW);
+  }else if (jarak >= 100) {
+    digitalWrite (LED, HIGH);
+  }
+  Serial.print ("Jaraknya (cm) : ");
+  Serial.println (jarak);
+  delay (1000);
+}
